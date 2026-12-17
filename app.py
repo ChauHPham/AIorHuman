@@ -190,7 +190,8 @@ def check_quiz_answer():
             'model_probabilities': result['probabilities']
         })
     except Exception as e:
-        return jsonify({'error': str(e)}), 500
+        logger.exception("Unexpected error while checking quiz answer")
+        return jsonify({'error': 'An internal error has occurred'}), 500
 
 def load_detector(checkpoint_path='models/detector.pth'):
     """Load the AI Art Detector"""
