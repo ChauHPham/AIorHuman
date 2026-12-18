@@ -147,7 +147,7 @@ def serve_quiz_image(image_id):
         logger.error(f"Error serving quiz image {image_id}: {e}")
         import traceback
         logger.error(traceback.format_exc())
-        return jsonify({'error': str(e)}), 500
+        return jsonify({'error': 'An internal error has occurred'}), 500
 
 @app.route('/quiz/check', methods=['POST'])
 def check_quiz_answer():
