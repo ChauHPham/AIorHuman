@@ -116,7 +116,7 @@ def get_quiz_image():
         logger.error(f"Error getting quiz image: {e}")
         import traceback
         logger.error(traceback.format_exc())
-        return jsonify({'error': str(e)}), 500
+        return jsonify({'error': 'An internal error has occurred'}), 500
 
 @app.route('/quiz/image/<int:image_id>', methods=['GET'])
 def serve_quiz_image(image_id):
